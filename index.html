@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K90 RPO MAX 分期销售小妙招</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #fff;
+      color: #333;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif;
+      min-height: 100vh;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px 24px;
+      text-align: center;
+      background: linear-gradient(180deg, #FF6900 0%, #fff 100%);
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .hero .subtitle {
+      color: rgba(255,255,255,0.9);
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .hero .tags {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero .tag {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .highlights {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .highlight-card {
+      background: #FFF5EE;
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      border: 1px solid #FFE0CC;
+    }
+
+    .highlight-card .num {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #FF6900;
+    }
+
+    .highlight-card .label {
+      font-size: 0.75rem;
+      color: #999;
+      margin-top: 2px;
+    }
+
+    .comic-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 16px 60px;
+    }
+
+    .page-wrapper {
+      margin-bottom: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .page-wrapper:hover { transform: scale(1.005); }
+
+    .page-wrapper img {
+      width: 100%;
+      display: block;
+    }
+
+    .page-label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 105, 0, 0.9);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .page-desc {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      padding: 40px 16px 14px;
+      pointer-events: none;
+    }
+
+    .page-desc h3 {
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .page-desc p {
+      font-size: 0.8rem;
+      color: #ccc;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 95vh;
+      object-fit: contain;
+    }
+
+    .lightbox .nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,105,0,0.15);
+      border: 1px solid rgba(255,105,0,0.3);
+      color: #FF6900;
+      font-size: 2rem;
+      padding: 16px 20px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .lightbox .nav:hover { background: rgba(255,105,0,0.3); }
+    .lightbox .nav-prev { left: 16px; }
+    .lightbox .nav-next { right: 16px; }
+
+    .lightbox .close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .lightbox .page-indicator {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    .cta {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #FF6900 0%, #FF8C40 100%);
+      border-radius: 16px;
+      margin-bottom: 30px;
+    }
+
+    .cta h2 {
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .cta p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .cta .btn {
+      display: inline-block;
+      background: #fff;
+      color: #FF6900;
+      padding: 12px 32px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #bbb;
+      font-size: 0.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.7rem; }
+      .highlights { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .highlight-card .num { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>K90 RPO MAX</h1>
+  <p class="subtitle">分期销售小妙招 · K系列高端机</p>
+  <div class="tags">
+    <span class="tag">分期免息</span>
+    <span class="tag">国补优惠</span>
+    <span class="tag">满减立省</span>
+  </div>
+</div>
+
+<div class="highlights">
+  <div class="highlight-card">
+    <div class="num">4624</div>
+    <div class="label">最低实付(元)</div>
+  </div>
+  <div class="highlight-card">
+    <div class="num">770.67</div>
+    <div class="label">最低月供(元)</div>
+  </div>
+  <div class="highlight-card">
+    <div class="num">211</div>
+    <div class="label">免息省(元)</div>
+  </div>
+</div>
+
+<div class="comic-container" id="comic"></div>
+
+<div class="cta" style="max-width:800px;margin:0 auto 30px;padding:30px 20px;text-align:center;background:linear-gradient(135deg,#FF6900,#FF8C40);border-radius:16px;">
+  <h2 style="color:#fff;font-size:1.5rem;margin-bottom:8px;">K系列高端机 · 分期助你快速成单</h2>
+  <p style="color:rgba(255,255,255,0.85);font-size:0.9rem;margin-bottom:16px;">记住：分期免息 = 小米帮你付利息 = 用户白省钱！</p>
+  <a href="https://www.mi.com" class="btn" style="display:inline-block;background:#fff;color:#FF6900;padding:12px 32px;border-radius:25px;font-weight:700;font-size:1rem;text-decoration:none;">立即咨询</a>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="close-btn" onclick="closeLightbox()">&times;</button>
+  <button class="nav nav-prev" onclick="navigate(-1)">&#8249;</button>
+  <img id="lightbox-img" src="" alt="">
+  <button class="nav nav-next" onclick="navigate(1)">&#8250;</button>
+  <div class="page-indicator" id="page-indicator"></div>
+</div>
+
+<footer>
+  <p>K90 RPO MAX 分期销售指南 | 数据仅供参考，以门店实际活动为准</p>
+</footer>
+
+<script>
+const pages = [
+  { file: "00-cover-k90.jpg", label: "封面", title: "K90 RPO MAX 分期销售小妙招", desc: "分期免息 · 国补优惠 · 满减立省" },
+  { file: "01-page-pain.jpg", label: "第 1 页", title: "用户犹豫的痛点", desc: "价格是成交的最大障碍——三招搞定" },
+  { file: "02-page-secret.jpg", label: "第 2 页", title: "分期免息的秘密", desc: "沉默优惠：小米帮你付利息，6期省211元" },
+  { file: "03-page-banks.jpg", label: "第 3 页", title: "银行满减活动对比", desc: "6大渠道满减一览，广发最划算实付4624元" },
+  { file: "04-page-close.jpg", label: "第 4 页", title: "轻松成交", desc: "月供仅770元≈一杯奶茶钱，分期助你快速成单" },
+];
+
+let currentIndex = 0;
+
+function renderComic() {
+  const container = document.getElementById("comic");
+  container.innerHTML = pages.map((p, i) => `
+    <div class="page-wrapper" onclick="openLightbox(${i})">
+      <img src="${p.file}" alt="${p.title}" loading="lazy">
+      <div class="page-label">${p.label}</div>
+      <div class="page-desc">
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openLightbox(index) {
+  currentIndex = index;
+  updateLightbox();
+  document.getElementById("lightbox").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+function navigate(dir) {
+  currentIndex = (currentIndex + dir + pages.length) % pages.length;
+  updateLightbox();
+}
+
+function updateLightbox() {
+  document.getElementById("lightbox-img").src = pages[currentIndex].file;
+  document.getElementById("page-indicator").textContent =
+    `${pages[currentIndex].label} · ${pages[currentIndex].title}  (${currentIndex + 1}/${pages.length})`;
+}
+
+document.addEventListener("keydown", (e) => {
+  const lb = document.getElementById("lightbox");
+  if (!lb.classList.contains("active")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") navigate(-1);
+  if (e.key === "ArrowRight") navigate(1);
+});
+
+document.getElementById("lightbox").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) closeLightbox();
+});
+
+renderComic();
+</script>
+</body>
+</html>

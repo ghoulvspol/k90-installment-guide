@@ -1,0 +1,5 @@
+batch.json
+*.md
+!README.md
+characters/
+prompts/
